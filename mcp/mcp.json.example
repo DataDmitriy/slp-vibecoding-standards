@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "database": {
+      "command": "npx",
+      "args": ["tsx", "./mcp/database-server.ts"],
+      "env": {
+        "DATABASE_URL": "postgresql://user:password@localhost:5432/myapp"
+      }
+    },
+    "vcloud": {
+      "command": "npx",
+      "args": ["tsx", "./mcp/vcloud-server.ts"],
+      "env": {
+        "VCD_URL": "https://vcd.example.com",
+        "VCD_ORG": "my-organization",
+        "VCD_USERNAME": "admin",
+        "VCD_PASSWORD": "change-me",
+        "VCD_API_VERSION": "38.1"
+      }
+    },
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    }
+  }
+}

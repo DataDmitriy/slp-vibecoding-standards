@@ -1,0 +1,71 @@
+# Project AI Rules
+
+# This file is read by Cursor (and other AI-aware IDEs) at the start of every session.
+# It tells the AI assistant how to behave in this specific project.
+# For Windsurf: copy this to `.windsurfrules`
+# For Copilot: adapt to `.github/copilot-instructions.md`
+
+## Before ANY Work
+
+1. Read `AGENTS.md` — understand project context, structure, conventions
+2. Read `docs/AI_CONSTITUTION.md` — understand principles and boundaries
+3. Read relevant `rules/` — understand integration constraints
+4. Query Context7 — get latest documentation for libraries/APIs before coding
+
+## Code Conventions
+
+- TypeScript strict mode, no `any` — use `unknown` with type guards
+- Zod for runtime validation (single source of truth for types)
+- Guard clauses for early returns (no deep nesting)
+- Conventional Commits: `feat`/`fix`/`docs`/`chore`/`refactor`/`test`
+- Import order: builtins → packages → project → relative
+- Files under 200 lines (split if larger)
+- Comments explain "why", not "what"
+
+## Security (CRITICAL)
+
+- **NEVER** commit secrets, API keys, or tokens
+- **ALWAYS** use environment variables or file-based secrets
+- **ALWAYS** validate and sanitize user input with Zod
+- **ALWAYS** use parameterized queries (never string interpolation in SQL)
+- **ALWAYS** include context scoping in database queries (multi-tenant safety)
+
+## MCP Servers
+
+- All MCP servers live in `mcp/` directory
+- Config template: `mcp/mcp.json.example` (never commit real `mcp.json`)
+- **ALWAYS** read `rules/rules-<server>.md` BEFORE using any MCP tool
+- **ALWAYS** add new servers to `mcp.json.example` and create rules
+- Restart IDE after changing MCP config
+
+## AI Agent Rules
+
+- Use model router for LLM selection (never hardcode model names)
+- Log all AI actions with cost tracking
+- Check guardrails on every AI output (PII, sensitive topics)
+- Escalate to human when confidence is low or topic is sensitive
+- Respect context boundaries (never cross-access between contexts)
+
+## Anti-Patterns (Never Do)
+
+- ❌ Use `any` type
+- ❌ Commit `.env` files or secrets
+- ❌ Skip input validation
+- ❌ Use `console.log` for production logging
+- ❌ Write business logic in React components
+- ❌ Swallow errors silently (`catch {}`)
+- ❌ Hardcode AI model names
+- ❌ Query database without context scoping
+- ❌ Send confidential data to cloud AI models
+- ❌ Use MCP tools without reading their rules first
+
+## Quality Checklist
+
+Before merging:
+- [ ] TypeScript compiles (`pnpm build`)
+- [ ] Linting passes (`pnpm lint`)
+- [ ] Tests pass (`pnpm test`)
+- [ ] No secrets in code or commits
+- [ ] Context isolation verified (if applicable)
+- [ ] ADR written for architectural decisions
+- [ ] Self-reviewed the diff

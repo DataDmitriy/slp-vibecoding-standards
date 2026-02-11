@@ -1,0 +1,22 @@
+{
+  "name": "@my-project/mcp-servers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP servers for AI assistant integration",
+  "scripts": {
+    "database": "tsx database-server.ts",
+    "vcloud": "tsx vcloud-server.ts",
+    "template": "tsx template-server.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "pg": "^8.13.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
