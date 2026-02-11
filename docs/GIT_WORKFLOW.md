@@ -70,7 +70,7 @@ A task is **done** when:
 2. ✅ Tests pass
 3. ✅ Deployed to staging and verified
 4. ✅ No known regressions
-5. ✅ ADR written for architectural decisions (see [ADR_GUIDE.md](../ADR_GUIDE.md))
+5. ✅ ADR written for architectural decisions (see [ADR_GUIDE.md](./ADR_GUIDE.md))
 
 ---
 

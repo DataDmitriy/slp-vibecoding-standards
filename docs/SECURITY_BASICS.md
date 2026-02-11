@@ -1,6 +1,6 @@
 # Security Basics
 
-10 things you must do. No excuses.
+12 things you must do. No excuses.
 
 ---
 

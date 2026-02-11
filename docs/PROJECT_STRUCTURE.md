@@ -5,33 +5,44 @@
 ```
 my-project/
 ├── apps/                    # Deployable applications
-│   ├── web/                 # React + Vite frontend
+│   ├── api/                 # Node.js backend
 │   │   ├── src/
+│   │   │   └── main.ts
 │   │   ├── Dockerfile
 │   │   ├── package.json
-│   │   └── vite.config.ts
-│   └── api/                 # Node.js backend
+│   │   └── tsconfig.json
+│   └── web/                 # React + Vite frontend
 │       ├── src/
+│       │   └── main.ts
 │       ├── Dockerfile
 │       ├── package.json
 │       └── tsconfig.json
 ├── packages/                # Shared libraries
-│   ├── ui/                  # Shared UI components
-│   │   ├── src/
-│   │   └── package.json
-│   ├── shared/              # Types, utils, constants
-│   │   ├── src/
-│   │   └── package.json
-│   └── config/              # Shared ESLint, TS, Prettier configs
-│       └── package.json
+│   └── shared/              # Types, utils, schemas
+│       ├── src/
+│       │   └── index.ts
+│       ├── package.json
+│       └── tsconfig.json
 ├── docs/                    # Project documentation
-│   └── adr/                 # Architectural Decision Records
-├── docker-compose.yml       # Local development
-├── pnpm-workspace.yaml
-├── package.json             # Root workspace
-├── .gitignore
+│   ├── adr/                 # Architectural Decision Records
+│   ├── ADR_GUIDE.md
+│   ├── AI_CODING.md
+│   ├── CODING_STANDARDS.md
+│   ├── DOCKER_GUIDE.md
+│   ├── GIT_WORKFLOW.md
+│   ├── PROJECT_STRUCTURE.md
+│   └── SECURITY_BASICS.md
+├── .dockerignore
 ├── .env.example
+├── .gitignore
+├── .prettierrc
 ├── AGENTS.md                # AI assistant context
+├── docker-compose.yml       # Local development
+├── eslint.config.js
+├── LICENSE
+├── package.json             # Root workspace
+├── pnpm-workspace.yaml
+├── tsconfig.base.json       # Shared TypeScript config
 └── README.md
 ```
 
